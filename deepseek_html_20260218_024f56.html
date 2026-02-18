@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Plano de Dieta & Treino</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background: #1e293b;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+nav {
+    display: flex;
+    justify-content: space-around;
+    background: #0f172a;
+    flex-wrap: wrap;
+}
+nav button {
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+nav button:hover {
+    background: #1e293b;
+}
+section {
+    display: none;
+    padding: 20px;
+}
+section.active {
+    display: block;
+}
+.card {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+h2 {
+    color: #1e293b;
+}
+ul {
+    padding-left: 20px;
+}
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #555;
+}
+</style>
+
+<!-- Firebase SDKs -->
+<script type="module">
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBelnN5jfZ2DbH8MUdBW9fXSLJ0kJoctgw",
+  authDomain: "meu-plano-fitness.firebaseapp.com",
+  projectId: "meu-plano-fitness",
+  storageBucket: "meu-plano-fitness.firebasestorage.app",
+  messagingSenderId: "506909643422",
+  appId: "1:506909643422:web:03956d9d9bd87ffde2218f",
+  measurementId: "G-GVT7NW8183"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const db = getFirestore(app);
+
+console.log("Firebase inicializado com sucesso!");
+
+// Disponibilizar o db globalmente para uso nas funções
+window.db = db;
+window.collection = collection;
+window.addDoc = addDoc;
+window.getDocs = getDocs;
+window.query = query;
+window.orderBy = orderBy;
+window.limit = limit;
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🏋️ Meu Plano Fitness</h1>
+    <p>Dieta • Treino • Suplementos • Evolução</p>
+</header>
+
+<nav>
+    <button onclick="mostrar('dieta')">🥗 Dieta</button>
+    <button onclick="mostrar('treino')">💪 Treino</button>
+    <button onclick="mostrar('suplementos')">💊 Suplementos</button>
+    <button onclick="mostrar('progresso')">📊 Progresso</button>
+    <button onclick="mostrar('registros')">📝 Registrar</button>
+</nav>
+
+<section id="dieta" class="active">
+    <h2>🥗 Dieta Diária</h2>
+
+    <div class="card">
+        <h3>Café da Manhã</h3>
+        <ul>
+            <li>3 ovos</li>
+            <li>Aveia ou pão integral</li>
+            <li>Café sem açúcar</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Lanche</h3>
+        <ul>
+            <li>Fruta</li>
+            <li>Iogurte natural ou Whey</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Almoço</h3>
+        <ul>
+            <li>Arroz ou batata</li>
+            <li>Feijão</li>
+            <li>Frango, carne ou peixe</li>
+            <li>Salada à vontade</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Jantar</h3>
+        <ul>
+            <li>Proteína</li>
+            <li>Legumes</li>
+            <li>Pouco ou nenhum carbo</li>
+        </ul>
+    </div>
+</section>
+
+<section id="treino">
+    <h2>💪 Treino Semanal</h2>
+
+    <div class="card">
+        <h3>Segunda – Peito + Tríceps</h3>
+        <ul>
+            <li>Supino reto – 4x8–10</li>
+            <li>Supino inclinado – 3x10</li>
+            <li>Tríceps corda – 3x12</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Terça – Costas + Bíceps</h3>
+        <ul>
+            <li>Puxada – 4x8–10</li>
+            <li>Remada – 3x10</li>
+            <li>Rosca direta – 3x10</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Quarta – Pernas</h3>
+        <ul>
+            <li>Agachamento – 4x8</li>
+            <li>Leg press – 3x10</li>
+            <li>Panturrilha – 4x15</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Quinta – Ombro + Abdômen</h3>
+        <ul>
+            <li>Desenvolvimento – 4x8</li>
+            <li>Elevação lateral – 3x12</li>
+            <li>Prancha – 3x30s</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Sexta – Cardio</h3>
+        <ul>
+            <li>HIIT 15–20 min</li>
+            <li>Ou caminhada 40 min</li>
+        </ul>
+    </div>
+</section>
+
+<section id="suplementos">
+    <h2>💊 Suplementos</h2>
+
+    <div class="card">
+        <ul>
+            <li><strong>Creatina:</strong> 5g todos os dias</li>
+            <li><strong>Whey:</strong> quando faltar proteína</li>
+            <li><strong>Água:</strong> mínimo 2,5L/dia</li>
+        </ul>
+    </div>
+</section>
+
+<section id="progresso">
+    <h2>📊 Acompanhamento</h2>
+
+    <div class="card">
+        <p>📅 Atualize toda semana:</p>
+        <ul>
+            <li>Peso corporal</li>
+            <li>Medidas (cintura, peito, braço)</li>
+            <li>Fotos (frente / lado)</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <p><strong>Meta:</strong> emagrecer com ganho de massa muscular</p>
+    </div>
+
+    <div class="card">
+        <h3>📈 Últimos Registros</h3>
+        <div id="ultimos-registros">
+            <p>Carregando registros...</p>
+        </div>
+    </div>
+</section>
+
+<section id="registros">
+    <h2>📝 Registrar Progresso</h2>
+
+    <div class="card">
+        <form id="form-progresso">
+            <div style="margin-bottom: 10px;">
+                <label for="data"><strong>Data:</strong></label><br>
+                <input type="date" id="data" name="data" required style="width: 100%; padding: 8px;">
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label for="peso"><strong>Peso (kg):</strong></label><br>
+                <input type="number" id="peso" name="peso" step="0.1" required style="width: 100%; padding: 8px;">
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label for="cintura"><strong>Cintura (cm):</strong></label><br>
+                <input type="number" id="cintura" name="cintura" step="0.1" style="width: 100%; padding: 8px;">
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label for="peito"><strong>Peito (cm):</strong></label><br>
+                <input type="number" id="peito" name="peito" step="0.1" style="width: 100%; padding: 8px;">
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label for="braco"><strong>Braço (cm):</strong></label><br>
+                <input type="number" id="braco" name="braco" step="0.1" style="width: 100%; padding: 8px;">
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <label for="observacoes"><strong>Observações:</strong></label><br>
+                <textarea id="observacoes" name="observacoes" rows="3" style="width: 100%; padding: 8px;"></textarea>
+            </div>
+            
+            <button type="submit" style="background: #1e293b; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Salvar Registro</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>💪 Disciplina diária constrói resultados extraordinários</p>
+</footer>
+
+<script type="module">
+// Função para mostrar seções
+window.mostrar = function(id) {
+    document.querySelectorAll("section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+}
+
+// Função para carregar registros do Firebase
+async function carregarRegistros() {
+    try {
+        const registrosDiv = document.getElementById('ultimos-registros');
+        if (!registrosDiv) return;
+        
+        const q = query(collection(window.db, "progresso"), orderBy("data", "desc"), limit(5));
+        const querySnapshot = await getDocs(q);
+        
+        if (querySnapshot.empty) {
+            registrosDiv.innerHTML = '<p>Nenhum registro encontrado.</p>';
+            return;
+        }
+        
+        let html = '<ul style="list-style: none; padding: 0;">';
+        querySnapshot.forEach((doc) => {
+            const dados = doc.data();
+            html += `<li style="margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                <strong>${dados.data || 'Sem data'}</strong> - 
+                Peso: ${dados.peso || 'N/A'} kg<br>
+                Cintura: ${dados.cintura || 'N/A'} cm | 
+                Peito: ${dados.peito || 'N/A'} cm | 
+                Braço: ${dados.braco || 'N/A'} cm
+                ${dados.observacoes ? `<br><small>📝 ${dados.observacoes}</small>` : ''}
+            </li>`;
+        });
+        html += '</ul>';
+        registrosDiv.innerHTML = html;
+    } catch (error) {
+        console.error("Erro ao carregar registros:", error);
+        document.getElementById('ultimos-registros').innerHTML = '<p>Erro ao carregar registros.</p>';
+    }
+}
+
+// Configurar formulário de progresso
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('form-progresso');
+    
+    if (form) {
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const dados = {
+                data: document.getElementById('data').value,
+                peso: document.getElementById('peso').value,
+                cintura: document.getElementById('cintura').value || null,
+                peito: document.getElementById('peito').value || null,
+                braco: document.getElementById('braco').value || null,
+                observacoes: document.getElementById('observacoes').value || '',
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                // Salvar no Firebase
+                const docRef = await addDoc(collection(window.db, "progresso"), dados);
+                console.log("Registro salvo com ID:", docRef.id);
+                
+                alert("Progresso registrado com sucesso!");
+                form.reset();
+                
+                // Recarregar registros
+                await carregarRegistros();
+                
+                // Voltar para a aba de progresso
+                window.mostrar('progresso');
+                
+            } catch (error) {
+                console.error("Erro ao salvar:", error);
+                alert("Erro ao salvar registro. Verifique o console.");
+            }
+        });
+    }
+    
+    // Carregar registros ao iniciar
+    carregarRegistros();
+});
+
+// Carregar registros quando a aba de progresso for aberta
+document.addEventListener('click', function(e) {
+    if (e.target.matches('button[onclick="mostrar(\'progresso\')"]')) {
+        setTimeout(carregarRegistros, 100);
+    }
+});
+</script>
+
+</body>
+</html>
